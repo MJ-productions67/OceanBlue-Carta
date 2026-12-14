@@ -66,27 +66,6 @@
       }
     }
 
-    /* LLUVIA DE ELEMENTOS NAVIDEÑOS MIENTRAS PASA PAPÁ NOEL */
-    .xmas-falling-item {
-      position: fixed;
-      top: -12%;
-      user-select: none;
-      pointer-events: none;
-      z-index: 99;
-      animation: xmasFall linear forwards;
-    }
-
-    @keyframes xmasFall {
-      0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(112vh) rotate(360deg);
-        opacity: 0.15;
-      }
-    }
-
     /* OVERLAY DE PAPÁ NOEL VOLANDO DE IZQUIERDA A DERECHA */
     #santa-overlay {
       position: fixed;
@@ -651,38 +630,8 @@
       }
     })();
 
-    // Lluvia abundante de los mismos elementos mientras pasa Papá Noel
-    function createXmasFallingItem() {
-      const item = document.createElement('div');
-      item.classList.add('xmas-falling-item');
-
-      const selectedItem = xmasIcons[Math.floor(Math.random() * xmasIcons.length)];
-      item.innerText = selectedItem;
-
-      item.style.left = Math.random() * 100 + 'vw';
-      item.style.animationDuration = (Math.random() * 1.8 + 2.4).toFixed(2) + 's';
-
-      const minSize = 26;
-      const maxSize = 48;
-      item.style.fontSize = Math.floor(Math.random() * (maxSize - minSize) + minSize) + 'px';
-      item.style.filter = 'drop-shadow(0 0 8px rgba(0, 230, 118, 0.55)) drop-shadow(0 0 8px rgba(255, 30, 66, 0.55))';
-
-      document.body.appendChild(item);
-
-      setTimeout(() => {
-        item.remove();
-      }, 5000);
-    }
-
-    // Ráfaga inicial + lluvia continua rápida mientras cruza Papá Noel
-    for (let j = 0; j < 18; j++) {
-      setTimeout(createXmasFallingItem, j * 55);
-    }
-    const xmasFallInterval = setInterval(createXmasFallingItem, 95);
-
-    // Detener la lluvia y ocultar el overlay cuando Papá Noel termina de cruzar la pantalla
+    // Ocultar el overlay cuando Papá Noel termina de cruzar la pantalla
     setTimeout(() => {
-      clearInterval(xmasFallInterval);
       const overlay = document.getElementById('santa-overlay');
       overlay.style.opacity = '0';
       overlay.style.visibility = 'hidden';
